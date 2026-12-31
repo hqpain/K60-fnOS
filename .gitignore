@@ -1,0 +1,8 @@
+# Build artifacts and local runtime state
+backup/
+*.img
+*.tar.gz
+*.zip
+*.sha256
+__pycache__/
+*.pyc

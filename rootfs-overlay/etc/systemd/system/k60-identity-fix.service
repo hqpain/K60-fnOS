@@ -1,0 +1,13 @@
+[Unit]
+Description=K60 initialize unique fnOS device identity on boot
+After=local-fs.target systemd-machine-id-commit.service
+Before=accountsrv.service trim_connect.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/k60-fn-identity-fix.py
+RemainAfterExit=yes
+TimeoutStartSec=30
+
+[Install]
+WantedBy=multi-user.target
